@@ -5,12 +5,14 @@
       Boards
     </h1>
     <div>
-      <%= link_to 'New Board', new_board_path, class: 'btn btn-outline-primary' %>
+      <%= turbo_frame_tag dom_id(Board.new) do %>
+        <%= link_to 'New Board', new_board_path, class: 'btn btn-outline-primary' %>
+      <% end %>
     </div>
   </div>
 </div>
 
-<div class="row w-100">
+<div class="row w-100" id='board'>
   <% @boards.each do |board| %>
     <div class="col-3 my-3">
       <%= turbo_frame_tag dom_id(board) do %>
