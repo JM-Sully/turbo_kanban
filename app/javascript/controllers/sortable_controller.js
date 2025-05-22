@@ -54,7 +54,7 @@ export default class extends Controller {
 
   onEnd(event) {
     const { newIndex, item, to } = event;
-    const id = item.dataset.sortableId;
+    const id = item.dataset.sortableid;
     const newColumnId = to.closest('.board-column').dataset.sortableColumnIdValue;
     const url = this.urlValue.replace(":id", id);
 

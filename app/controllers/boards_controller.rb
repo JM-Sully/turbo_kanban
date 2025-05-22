@@ -54,6 +54,8 @@ class BoardsController < ApplicationController
     end
 
     def board_params
+      return {} if params[:board].blank?
+
       params.require(:board).permit(:name)
     end
 end
